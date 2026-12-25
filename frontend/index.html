@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quản lý cửa hàng quần áo</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- MÀN 1: ĐĂNG NHẬP -->
+<section id="login">
+  <div class="box">
+    <h1>Đăng nhập</h1>
+    <label>Tên đăng nhập <input id="user" autocomplete="username"></label>
+    <label>Mật khẩu <input id="pass" type="password" autocomplete="current-password"></label>
+    <div class="error" id="loginError"></div>
+    <button class="primary" onclick="login()">Đăng nhập</button>
+    <small>Tài khoản thử: admin / 123456</small>
+  </div>
+</section>
+
+<div id="app" class="hidden">
+  <aside>
+    <b>QUẦN ÁO SHOP</b>
+    <button id="nav-dash" onclick="show('dash')">Tổng quan</button>
+    <button id="nav-list" onclick="show('list')">Sản phẩm</button>
+    <button onclick="logout()">Đăng xuất</button>
+  </aside>
+
+  <main>
+    <!-- MÀN 4: TỔNG QUAN -->
+    <div id="dash">
+      <h1>Tổng quan</h1>
+      <div class="cards" style="margin:20px 0">
+        <div class="card">Số sản phẩm<div id="cProducts">0</div></div>
+        <div class="card">Tổng tồn kho<div id="cStock">0</div></div>
+        <div class="card">Sắp hết hàng (dưới 5)<div id="cLow">0</div></div>
+      </div>
+      <h3>Hàng sắp hết</h3>
+      <table><thead><tr><th>Sản phẩm</th><th>Size</th><th>Màu</th><th>Còn lại</th></tr></thead><tbody id="lowBody"></tbody></table>
+    </div>
+
+    <!-- MÀN 2: DANH SÁCH SẢN PHẨM -->
+    <div id="list" class="hidden">
+      <h1>Sản phẩm</h1>
+      <div class="row" style="margin:20px 0">
+        <label class="grow">Tìm kiếm <input id="search" placeholder="Nhập tên sản phẩm..." oninput="renderList()"></label>
+        <button class="primary" onclick="openForm()">+ Thêm sản phẩm</button>
+      </div>
+      <table><thead><tr><th>Ảnh</th><th>Tên</th><th>Loại</th><th>Giá</th><th>Tồn kho</th><th>Thao tác</th></tr></thead><tbody id="listBody"></tbody></table>
+    </div>
+
+    <!-- MÀN 3: THÊM / SỬA SẢN PHẨM -->
+    <div id="form" class="hidden">
+      <h1 id="formTitle">Thêm sản phẩm</h1>
+      <div class="row" style="margin:20px 0">
+        <label class="grow">Tên sản phẩm <input id="fName"></label>
+        <label class="grow">Loại
+          <select id="fType"><option>Áo</option><option>Quần</option><option>Váy</option><option>Phụ kiện</option></select>
+        </label>
+      </div>
+      <div class="row">
+        <label class="grow">Giá (VNĐ) <input id="fPrice" type="number" min="0"></label>
+        <label class="grow">Ảnh <input type="file" accept="image/*" style="padding-top:9px"></label>
+      </div>
+      <h3>Biến thể</h3>
+      <table><thead><tr><th>Size</th><th>Màu</th><th>Số lượng</th><th>Thao tác</th></tr></thead><tbody id="varBody"></tbody></table>
+      <div><button onclick="addVariant()">+ Thêm biến thể</button></div>
+      <div class="error" id="formError"></div>
+      <div class="row">
+        <button class="primary" onclick="saveProduct()">Lưu</button>
+        <button onclick="show('list')">Hủy</button>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
